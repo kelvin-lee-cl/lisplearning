@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LISP Learning - AutoCAD & BricsCAD Fundamentals</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>LISP Fundamentals</h1>
+            <p class="subtitle">Learn LISP for AutoCAD & BricsCAD</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#setup" class="nav-link">Module 0: Setup</a></li>
+                <li><a href="#syntax" class="nav-link">Syntax & Structure</a></li>
+                <li><a href="#inputs" class="nav-link">Inputs & Outputs</a></li>
+                <li><a href="#drawing" class="nav-link">Drawing Commands</a></li>
+                <li><a href="#control" class="nav-link">Control Flow</a></li>
+                <li><a href="#data" class="nav-link">Data Handling</a></li>
+                <li><button class="nav-link cheatsheet-btn" onclick="openCheatsheet()">Cheatsheet</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Module 0: BricsCAD LISP Setup -->
+        <section id="setup" class="section">
+            <h2>Module 0: BricsCAD LISP Setup</h2>
+
+            <div class="learning-objectives">
+                <h3>🎯 Learning Objectives</h3>
+                <ul>
+                    <li>Understand why multi-line defun fails on command line</li>
+                    <li>Master 3 LISP loading workflows (Single-line/BLADE/Drag-drop)</li>
+                    <li>Run first wastewater pipe command</li>
+                    <li>Setup BLADE for professional development</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Why This Module Matters</h3>
+                <p>Before writing any LISP code, you need to understand how to load and run it in BricsCAD. Many
+                    beginners struggle because they try to paste multi-line code directly into the command line, which
+                    doesn't work. This module teaches you the proper workflows for environmental engineers automating
+                    wastewater CAD workflows.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>⚠️ Common Mistake: Multi-line Code on Command Line</h3>
+                <p><strong>Problem:</strong> The command line in BricsCAD only accepts single-line expressions. When you
+                    try to paste a multi-line <code>defun</code> function, it fails.</p>
+                <div class="code-example">
+                    <pre><code>; ❌ THIS WILL FAIL on command line:
+(defun c:MYCOMMAND ()
+  (princ "\nHello!")
+  (princ)
+)
+
+; Command line expects single-line expressions only</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <p class="warning-box"><strong>Why it fails:</strong> The command line interpreter reads one line at a
+                    time. Multi-line expressions need to be loaded from a file or entered through BLADE editor.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Method 1: Single-Line Command Line (Quick Testing)</h3>
+                <p>For simple, single-line expressions, you can type directly in the command line:</p>
+                <div class="code-example">
+                    <pre><code>; ✅ Works on command line (single line):
+(+ 2 3)
+
+; ✅ Simple command definition (all on one line):
+(defun c:TEST () (princ "\nHello!") (princ))
+
+; Type TEST in command line to run</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <p><strong>Use case:</strong> Quick calculations, simple one-liner commands, testing expressions.</p>
+                <p><strong>Limitations:</strong> Not practical for complex multi-line functions. Hard to read and
+                    maintain.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Method 2: BLADE Editor (Professional Development)</h3>
+                <p><strong>BLADE</strong> is BricsCAD's built-in LISP editor. This is the recommended method for
+                    professional development.</p>
+
+                <h4>Opening BLADE:</h4>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <p>Type <code>BLADE</code> in the command line and press Enter</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <p>The BLADE editor window opens</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <p>Write or paste your LISP code</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">4</span>
+                        <div class="step-content">
+                            <p>Press <strong>F5</strong> or click "Load" to execute the code</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>BLADE Features for Professional Development:</h4>
+                <div class="code-example">
+                    <pre><code>; ✅ Multi-line code works perfectly in BLADE:
+(defun c:PIPELINE ()
+  (setq pt1 (getpoint "\nSelect start point: "))
+  (setq pt2 (getpoint pt1 "\nSelect end point: "))
+  (command "LINE" pt1 pt2 "")
+  (princ "\nPipe drawn!")
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <strong>F9</strong> - Set breakpoint for debugging
+                    </div>
+                    <div class="feature-item">
+                        <strong>F8</strong> - Step through code line by line
+                    </div>
+                    <div class="feature-item">
+                        <strong>F5</strong> - Load/Execute code
+                    </div>
+                    <div class="feature-item">
+                        <strong>Syntax highlighting</strong> - Easier to read code
+                    </div>
+                    <div class="feature-item">
+                        <strong>Error messages</strong> - Shows line numbers for errors
+                    </div>
+                    <div class="feature-item">
+                        <strong>Save/Load files</strong> - Work with .lsp files directly
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Method 3: APPLOAD (Loading .lsp Files)</h3>
+                <p>For reusable code, save it as a <code>.lsp</code> file and load it using APPLOAD.</p>
+
+                <h4>Step-by-Step Workflow:</h4>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <p><strong>Create a .lsp file:</strong> Save your code with <code>.lsp</code> extension
+                                (e.g., <code>pipeline.lsp</code>)</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <p><strong>Type APPLOAD</strong> in command line</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <p><strong>Browse and select</strong> your .lsp file</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">4</span>
+                        <div class="step-content">
+                            <p><strong>Click "Load"</strong> - Code is now available</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">5</span>
+                        <div class="step-content">
+                            <p><strong>Run your command</strong> - Type the command name (e.g., <code>PIPELINE</code>)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+                    <pre><code>; File: pipeline.lsp
+; Save this code in a file, then use APPLOAD to load it
+
+(defun c:PIPELINE ()
+  (setq pt1 (getpoint "\nSelect start point: "))
+  (setq pt2 (getpoint pt1 "\nSelect end point: "))
+  (command "LINE" pt1 pt2 "")
+  (princ "\nPipe drawn!")
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+
+                <p class="tip-box"><strong>💡 Pro Tip:</strong> Use APPLOAD's "Startup Suite" to automatically load your
+                    .lsp files when BricsCAD starts. Perfect for your daily wastewater CAD automation tools!</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Method 4: Drag-and-Drop (Quick Loading)</h3>
+                <p>BricsCAD supports drag-and-drop loading of .lsp files directly into the drawing area.</p>
+
+                <div class="steps-list">
+                    <div class="step-item">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <p>Open Windows File Explorer</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <p>Navigate to your .lsp file</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <p>Drag the file into BricsCAD drawing area</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">4</span>
+                        <div class="step-content">
+                            <p>File loads automatically - command is ready to use!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p><strong>Use case:</strong> Quick loading of files without typing APPLOAD. Great for testing and rapid
+                    iteration.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>🚰 Your First Wastewater Pipe Command</h3>
+                <p>Let's create your first practical command for wastewater engineering. This command draws a pipe line
+                    between two points.</p>
+
+                <div class="code-example">
+                    <pre><code>; First Wastewater Pipe Command
+; Load this in BLADE (F5) or save as pipe.lsp and use APPLOAD
+
+(defun c:PIPE ()
+  ; Get start point from user
+  (setq pt1 (getpoint "\nSelect pipe start point: "))
+  
+  ; Get end point (with rubber band line)
+  (setq pt2 (getpoint pt1 "\nSelect pipe end point: "))
+  
+  ; Draw the line (pipe)
+  (command "LINE" pt1 pt2 "")
+  
+  ; Confirm completion
+  (princ "\nPipe drawn successfully!")
+  (princ)  ; Clean exit
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+
+                <h4>How to Use:</h4>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <p>Open BLADE (type <code>BLADE</code> in command line)</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <p>Paste the code above</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <p>Press <strong>F5</strong> to load</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">4</span>
+                        <div class="step-content">
+                            <p>Close BLADE and type <code>PIPE</code> in command line</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">5</span>
+                        <div class="step-content">
+                            <p>Select two points - your pipe is drawn!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="success-box"><strong>✅ Success!</strong> You've created your first LISP command for wastewater
+                    CAD automation!</p>
+            </div>
+
+            <div class="content-card">
+                <h3>🔧 BLADE Setup for Professional Development</h3>
+                <p>Configure BLADE for efficient wastewater CAD automation development.</p>
+
+                <h4>Essential BLADE Settings:</h4>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <strong>1. Enable Line Numbers</strong>
+                        <p>View → Show Line Numbers (helps with debugging)</p>
+                    </div>
+                    <div class="setting-item">
+                        <strong>2. Set Font Size</strong>
+                        <p>Tools → Options → Font (recommend 10-12pt for readability)</p>
+                    </div>
+                    <div class="setting-item">
+                        <strong>3. Enable Syntax Highlighting</strong>
+                        <p>Usually enabled by default - makes code easier to read</p>
+                    </div>
+                    <div class="setting-item">
+                        <strong>4. Set Default File Location</strong>
+                        <p>Save your .lsp files in a dedicated folder (e.g., <code>C:\BricsCAD_LISP\</code>)</p>
+                    </div>
+                </div>
+
+                <h4>BLADE Keyboard Shortcuts Reference:</h4>
+                <div class="shortcuts-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Shortcut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>F5</code></td>
+                                <td>Load/Execute code</td>
+                            </tr>
+                            <tr>
+                                <td><code>F8</code></td>
+                                <td>Step through code (debugging)</td>
+                            </tr>
+                            <tr>
+                                <td><code>F9</code></td>
+                                <td>Toggle breakpoint</td>
+                            </tr>
+                            <tr>
+                                <td><code>Ctrl+S</code></td>
+                                <td>Save file</td>
+                            </tr>
+                            <tr>
+                                <td><code>Ctrl+O</code></td>
+                                <td>Open file</td>
+                            </tr>
+                            <tr>
+                                <td><code>Ctrl+F</code></td>
+                                <td>Find text</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Recommended Folder Structure:</h4>
+                <div class="code-example">
+                    <pre><code>BricsCAD_LISP/
+├── wastewater/
+│   ├── pipes.lsp
+│   ├── tanks.lsp
+│   └── sensors.lsp
+├── utilities/
+│   ├── helpers.lsp
+│   └── common.lsp
+└── projects/
+    └── project_name.lsp</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>📋 Module 0 Checklist</h3>
+                <p>Complete these tasks before moving to Module 1:</p>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check1">
+                        <label for="check1">Understand why multi-line code fails on command line</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check2">
+                        <label for="check2">Successfully opened BLADE editor</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check3">
+                        <label for="check3">Loaded code using BLADE (F5)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check4">
+                        <label for="check4">Created and loaded a .lsp file using APPLOAD</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check5">
+                        <label for="check5">Tested drag-and-drop loading</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check6">
+                        <label for="check6">Ran the PIPE command successfully</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check7">
+                        <label for="check7">Configured BLADE settings for development</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check8">
+                        <label for="check8">Created organized folder structure for .lsp files</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>🎓 Next Steps</h3>
+                <p>Congratulations! You've completed Module 0. You now understand:</p>
+                <ul class="next-steps-list">
+                    <li>✅ Why command line has limitations</li>
+                    <li>✅ Three professional loading methods (BLADE, APPLOAD, Drag-drop)</li>
+                    <li>✅ How to create and run your first command</li>
+                    <li>✅ BLADE setup for efficient development</li>
+                </ul>
+                <p class="next-module-box"><strong>Ready for Module 1?</strong> Now you can learn LISP syntax and
+                    structure with confidence, knowing how to properly load and test your code!</p>
+            </div>
+        </section>
+
+        <!-- Syntax & Structure -->
+        <section id="syntax" class="section">
+            <h2>Module 1: Syntax & Structure</h2>
+            <div class="content-card">
+                <h3>Prefix Notation</h3>
+                <p>LISP uses prefix notation where the operator comes before the operands:</p>
+                <div class="code-example">
+                    <pre><code>(+ 2 3)        ; Returns 5
+(* 4 5)        ; Returns 20
+(/ 10 2)       ; Returns 5
+(- 10 3)       ; Returns 7</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>defun - Defining Commands</h3>
+                <p>The <code>defun</code> function is used to define custom commands:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:MYCOMMAND ()
+  (princ "\nHello from LISP!")
+  (princ)
+)
+
+; Usage: Type MYCOMMAND in AutoCAD/BricsCAD</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Comments</h3>
+                <p>Comments in LISP start with a semicolon:</p>
+                <div class="code-example">
+                    <pre><code>; This is a single-line comment
+
+(defun c:TEST ()
+  ; Inline comment
+  (princ "Test command")
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Basic Structure</h3>
+                <p>Every LISP expression is enclosed in parentheses:</p>
+                <div class="code-example">
+                    <pre><code>; Function call: (function-name arg1 arg2 ...)
+; List: (item1 item2 item3)
+; Nested expressions: (+ (* 2 3) 4)  ; Returns 10</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inputs & Outputs -->
+        <section id="inputs" class="section">
+            <h2>Module 2: Inputs & Outputs</h2>
+            <div class="content-card">
+                <h3>getpoint - Get Point Input</h3>
+                <p>Prompts user to select a point in the drawing:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:GETPOINT ()
+  (setq pt1 (getpoint "\nSelect first point: "))
+  (setq pt2 (getpoint pt1 "\nSelect second point: "))
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>getreal - Get Real Number</h3>
+                <p>Prompts user to enter a real number:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:GETRADIUS ()
+  (setq radius (getreal "\nEnter circle radius: "))
+  (if radius
+    (princ (strcat "\nRadius: " (rtos radius)))
+  )
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Other Input Functions</h3>
+                <p>Common input functions for user interaction:</p>
+                <div class="code-example">
+                    <pre><code>(getstring "\nEnter text: ")      ; Get text string
+(getint "\nEnter integer: ")      ; Get integer
+(getdist "\nEnter distance: ")    ; Get distance
+(getangle "\nEnter angle: ")      ; Get angle
+(getkword "\nOption [Yes/No]: ")  ; Get keyword</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>princ - Output to Command Line</h3>
+                <p>Display messages and values:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:OUTPUT ()
+  (princ "\nThis is a message")
+  (princ (strcat "\nValue: " (rtos 123.45)))
+  (princ "\nPress Enter to continue...")
+  (princ)  ; Clean exit
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drawing Commands -->
+        <section id="drawing" class="section">
+            <h2>Module 3: Drawing Commands</h2>
+            <div class="content-card">
+                <h3>command "LINE"</h3>
+                <p>Draw lines using the command function:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:DRAWLINE ()
+  (setq pt1 (getpoint "\nSelect start point: "))
+  (setq pt2 (getpoint pt1 "\nSelect end point: "))
+  (command "LINE" pt1 pt2 "")
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>command "CIRCLE"</h3>
+                <p>Draw circles using the command function:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:DRAWCIRCLE ()
+  (setq center (getpoint "\nSelect center point: "))
+  (setq radius (getreal "\nEnter radius: "))
+  (command "CIRCLE" center radius)
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>entmake - Entity Creation</h3>
+                <p>Create entities directly using entmake (more efficient):</p>
+                <div class="code-example">
+                    <pre><code>(defun c:MAKELINE ()
+  (setq pt1 (getpoint "\nStart point: "))
+  (setq pt2 (getpoint pt1 "\nEnd point: "))
+  (entmake (list
+    '(0 . "LINE")
+    (cons 10 pt1)
+    (cons 11 pt2)
+  ))
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>entmake Circle Example</h3>
+                <p>Create a circle using entmake:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:MAKECIRCLE ()
+  (setq center (getpoint "\nCenter point: "))
+  (setq radius (getreal "\nRadius: "))
+  (entmake (list
+    '(0 . "CIRCLE")
+    (cons 10 center)
+    (cons 40 radius)
+  ))
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Control Flow -->
+        <section id="control" class="section">
+            <h2>Module 4: Control Flow</h2>
+            <div class="content-card">
+                <h3>if Statement</h3>
+                <p>Conditional execution with if:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:IFEXAMPLE ()
+  (setq value (getreal "\nEnter a number: "))
+  (if (> value 0)
+    (princ "\nPositive number!")
+    (princ "\nNegative or zero!")
+  )
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>cond - Multiple Conditions</h3>
+                <p>Handle multiple conditions with cond:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:CONDEXAMPLE ()
+  (setq choice (getint "\nEnter 1, 2, or 3: "))
+  (cond
+    ((= choice 1) (princ "\nYou chose option 1"))
+    ((= choice 2) (princ "\nYou chose option 2"))
+    ((= choice 3) (princ "\nYou chose option 3"))
+    (T (princ "\nInvalid choice"))
+  )
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>while Loop</h3>
+                <p>Repeat operations with while loops:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:WHILEEXAMPLE ()
+  (setq count 0)
+  (setq pt (getpoint "\nSelect point (Enter to finish): "))
+  (while pt
+    (command "CIRCLE" pt 10)
+    (setq count (1+ count))
+    (setq pt (getpoint "\nSelect next point (Enter to finish): "))
+  )
+  (princ (strcat "\nCreated " (itoa count) " circles"))
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>repeat Loop</h3>
+                <p>Repeat a specific number of times:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:REPEATEXAMPLE ()
+  (setq center (getpoint "\nSelect center: "))
+  (setq radius 5)
+  (repeat 5
+    (command "CIRCLE" center radius)
+    (setq radius (+ radius 5))
+  )
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Handling -->
+        <section id="data" class="section">
+            <h2>Module 5: Data Handling</h2>
+            <div class="content-card">
+                <h3>Lists</h3>
+                <p>Lists are fundamental data structures in LISP:</p>
+                <div class="code-example">
+                    <pre><code>(setq mylist '(1 2 3 4 5))
+(setq point '(10.0 20.0 0.0))
+
+; List functions
+(car mylist)        ; Returns first element: 1
+(cdr mylist)        ; Returns rest: (2 3 4 5)
+(length mylist)     ; Returns length: 5
+(nth 2 mylist)      ; Returns element at index: 3</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>assoc - Association Lists</h3>
+                <p>Find values in association lists (used with entity data):</p>
+                <div class="code-example">
+                    <pre><code>(defun c:ASSOCEXAMPLE ()
+  (setq ent (car (entsel "\nSelect entity: ")))
+  (if ent
+    (progn
+      (setq edata (entget ent))
+      (setq enttype (cdr (assoc 0 edata)))  ; Entity type
+      (setq layer (cdr (assoc 8 edata)))    ; Layer
+      (princ (strcat "\nType: " enttype))
+      (princ (strcat "\nLayer: " layer))
+    )
+  )
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>vlax Functions - Entity Properties</h3>
+                <p>Use vlax functions for advanced entity manipulation:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:VLAXEXAMPLE ()
+  (setq ent (car (entsel "\nSelect entity: ")))
+  (if ent
+    (progn
+      (setq obj (vlax-ename->vla-object ent))
+      (setq layer (vla-get-layer obj))
+      (setq color (vla-get-color obj))
+      (princ (strcat "\nLayer: " layer))
+      (princ (strcat "\nColor: " (itoa color)))
+    )
+  )
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Modifying Entity Properties</h3>
+                <p>Change entity properties using vlax:</p>
+                <div class="code-example">
+                    <pre><code>(defun c:MODIFYENTITY ()
+  (setq ent (car (entsel "\nSelect entity: ")))
+  (if ent
+    (progn
+      (setq obj (vlax-ename->vla-object ent))
+      (vla-put-layer obj "0")
+      (vla-put-color obj 1)  ; Red
+      (princ "\nEntity modified!")
+    )
+  )
+  (princ)
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Common DXF Codes</h3>
+                <p>Important DXF codes for entity data:</p>
+                <div class="code-example">
+                    <pre><code>; DXF Codes (used with assoc)
+; 0  - Entity type (LINE, CIRCLE, etc.)
+; 8  - Layer name
+; 10 - Start point (LINE) or Center point (CIRCLE)
+; 11 - End point (LINE)
+; 40 - Radius (CIRCLE)
+; 62 - Color number
+; 67 - Model/Paper space flag</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 LISP Learning - AutoCAD & BricsCAD Fundamentals</p>
+        </div>
+    </footer>
+
+    <!-- Cheatsheet Modal -->
+    <div id="cheatsheetModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>BricsCAD Keyboard Shortcuts Cheatsheet v1.0</h2>
+                <span class="close-btn" onclick="closeCheatsheet()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="cheatsheet-section">
+                    <h3>ESSENTIAL TOGGLES (Always Ready)</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+9</span>
+                            <span class="description">Command Line / LISP : prompt</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">F2</span>
+                            <span class="description">Expand Prompt History</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+8</span>
+                            <span class="description">Customize Dialog</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">BLADE</span>
+                            <span class="description">LISP Editor (F9 breakpoint, F8 step)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>DRAWING COMMANDS (Your Core List + More)</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">PL</span>
+                            <span class="description">POLYLINE</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">CIR</span>
+                            <span class="description">CIRCLE <span class="usage">Tanks/Sensors</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">L</span>
+                            <span class="description">LINE <span class="usage">Pipes</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">REC</span>
+                            <span class="description">RECTANGLE <span class="usage">Tanks/Buildings</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">ARC</span>
+                            <span class="description">ARC</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">SPL</span>
+                            <span class="description">SPLINE <span class="usage">Curves</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">MTEXT</span>
+                            <span class="description">MTEXT <span class="usage">Labels/Notes</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">DIM</span>
+                            <span class="description">DIMENSION <span class="usage">Measurements</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">HATCH</span>
+                            <span class="description">HATCH <span class="usage">Equipment fills</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>EDITING COMMANDS (Daily Use)</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">TRIM</span>
+                            <span class="description">TRIM</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">FILLET</span>
+                            <span class="description">FILLET <span class="usage">Round corners</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">EXPLODE</span>
+                            <span class="description">EXPLODE <span class="usage">Break blocks</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">M</span>
+                            <span class="description">MOVE</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">CO</span>
+                            <span class="description">COPY</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">R</span>
+                            <span class="description">ROTATE</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">S</span>
+                            <span class="description">SCALE</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">O</span>
+                            <span class="description">OFFSET <span class="usage">Pipe parallels</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">MIRR</span>
+                            <span class="description">MIRROR</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">ST</span>
+                            <span class="description">STRETCH</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>LISP DEVELOPMENT WORKFLOW</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">APPLOAD</span>
+                            <span class="description">Load .lsp files</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">BLADE</span>
+                            <span class="description">Open Editor</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">F9 (BLADE)</span>
+                            <span class="description">Set Breakpoint</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">F8 (BLADE)</span>
+                            <span class="description">Step Through Code</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">: prompt</span>
+                            <span class="description">Direct LISP testing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>SELECTION & LAYERS</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+A</span>
+                            <span class="description">Select All</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+H</span>
+                            <span class="description">Toggle Groups</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">LA</span>
+                            <span class="description">LAYER <span class="usage">Layer manager</span></span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">F11</span>
+                            <span class="description">Snap Tracking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>VIEW & NAVIGATION</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">F7</span>
+                            <span class="description">Toggle Grid</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">F8</span>
+                            <span class="description">Toggle Ortho</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">F9</span>
+                            <span class="description">Toggle Snap</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">F3</span>
+                            <span class="description">Toggle Osnap</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Page Up</span>
+                            <span class="description">Pan Up</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Page Down</span>
+                            <span class="description">Pan Down</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+R</span>
+                            <span class="description">Cycle Viewports</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">ZO</span>
+                            <span class="description">ZOOM <span class="usage">ZO I=Inside, ZO E=Extents</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>FILE OPERATIONS</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+N</span>
+                            <span class="description">New Drawing</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+O</span>
+                            <span class="description">Open</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+S</span>
+                            <span class="description">Save</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+Shift+S</span>
+                            <span class="description">Save As</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+P</span>
+                            <span class="description">Plot/Print</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>COPY/PASTE CLIPBOARD</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+C</span>
+                            <span class="description">Copy</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+X</span>
+                            <span class="description">Cut</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+V</span>
+                            <span class="description">Paste</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+Z</span>
+                            <span class="description">Undo</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+Y</span>
+                            <span class="description">Redo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>WASTEWATER WORKFLOW COMBOS</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">CIR+PL</span>
+                            <span class="description">Tank+Pipe</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">O+PL</span>
+                            <span class="description">Pipe parallels</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">HATCH+REC</span>
+                            <span class="description">Equipment</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">DIM+MTEXT</span>
+                            <span class="description">P&ID labels</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">EXPLODE</span>
+                            <span class="description">Edit symbol blocks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>CUSTOMIZATION (Add Your Own)</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">CUI</span>
+                            <span class="description">Customize Dialog → Keyboard tab</span>
+                        </div>
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">^C^C</span>
+                            <span class="description">Cancel twice (macro start)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-section">
+                    <h3>PRINT THIS CHEAT SHEET FORMAT</h3>
+                    <div class="cheatsheet-grid">
+                        <div class="cheatsheet-item">
+                            <span class="shortcut">Ctrl+P</span>
+                            <span class="description">→ Landscape → Save as PDF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
